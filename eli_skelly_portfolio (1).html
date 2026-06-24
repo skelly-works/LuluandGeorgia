@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eli Skelly — Product Designer</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --walnut:    #1C1813;
+    --cream:     #F2EDE6;
+    --mid-walnut:#8B6B4A;
+    --maple:     #D4C5B0;
+    --soft-cream:#E8DDD0;
+    --accent:    #6B4F35;
+    --text-body: #3A2F26;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--cream);
+    color: var(--walnut);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── GRAIN DIVIDER ── */
+  .grain-strip {
+    height: 6px;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--maple)          0px,
+      var(--mid-walnut)     2px,
+      var(--maple)          4px,
+      #C4B49E              8px,
+      var(--maple)         12px,
+      #BFA98A              14px,
+      var(--maple)         18px
+    );
+    opacity: 0.55;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(242, 237, 230, 0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--maple);
+    padding: 0 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    font-size: 1rem;
+    letter-spacing: 0.04em;
+    color: var(--walnut);
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--mid-walnut);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--walnut); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 56px;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 64px 80px 80px;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--mid-walnut);
+    margin-bottom: 28px;
+  }
+
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 5vw, 5rem);
+    font-weight: 700;
+    line-height: 1.05;
+    color: var(--walnut);
+    margin-bottom: 32px;
+  }
+
+  .hero-name em {
+    font-style: italic;
+    color: var(--mid-walnut);
+  }
+
+  .hero-headline {
+    font-size: 1.15rem;
+    font-weight: 300;
+    color: var(--text-body);
+    line-height: 1.75;
+    max-width: 440px;
+    margin-bottom: 48px;
+    border-left: 2px solid var(--mid-walnut);
+    padding-left: 20px;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--walnut);
+    color: var(--cream);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 14px 28px;
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .hero-cta:hover {
+    background: var(--accent);
+    transform: translateY(-1px);
+  }
+
+  .hero-right {
+    background: var(--soft-cream);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-specs {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 64px 56px;
+  }
+
+  .spec-label {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--mid-walnut);
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .spec-label::after {
+    content: '';
+    display: block;
+    height: 1px;
+    width: 48px;
+    background: var(--maple);
+  }
+
+  .spec-row {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--maple);
+  }
+
+  .spec-row:first-of-type { border-top: 1px solid var(--maple); }
+
+  .spec-key {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--mid-walnut);
+  }
+
+  .spec-val {
+    font-size: 0.82rem;
+    font-weight: 400;
+    color: var(--walnut);
+    text-align: right;
+    max-width: 55%;
+  }
+
+  .hero-bg-text {
+    position: absolute;
+    bottom: -12px;
+    right: -8px;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(80px, 12vw, 160px);
+    font-weight: 700;
+    color: var(--maple);
+    opacity: 0.18;
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 96px 80px; }
+
+  .section-eyebrow {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--mid-walnut);
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 700;
+    color: var(--walnut);
+    line-height: 1.15;
+    margin-bottom: 56px;
+  }
+
+  /* ── WORK SECTION ── */
+  .work-section { background: var(--cream); }
+
+  .work-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+
+  .work-card {
+    background: var(--soft-cream);
+    position: relative;
+    overflow: hidden;
+    cursor: default;
+    transition: transform 0.3s ease;
+  }
+
+  .work-card:hover { transform: translateY(-4px); }
+  .work-card:hover .card-overlay { opacity: 1; }
+
+  .card-img {
+    width: 100%;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* SVG placeholder images */
+  .card-visual {
+    width: 100%;
+    aspect-ratio: 4/3;
+    background: var(--soft-cream);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card-visual svg { width: 60%; height: 60%; }
+
+  .card-body { padding: 28px 28px 32px; }
+
+  .card-category {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--mid-walnut);
+    margin-bottom: 10px;
+  }
+
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--walnut);
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+
+  .card-desc {
+    font-size: 0.85rem;
+    font-weight: 300;
+    color: var(--text-body);
+    line-height: 1.65;
+    margin-bottom: 20px;
+  }
+
+  .card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tag {
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid var(--maple);
+    padding: 3px 8px;
+  }
+
+  /* ── SKILLS ── */
+  .skills-section { background: var(--soft-cream); }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border: 1px solid var(--maple);
+  }
+
+  .skill-block {
+    padding: 36px 32px;
+    border-right: 1px solid var(--maple);
+    border-bottom: 1px solid var(--maple);
+  }
+
+  .skill-block:nth-child(4n) { border-right: none; }
+  .skill-block:nth-last-child(-n+4) { border-bottom: none; }
+
+  .skill-icon {
+    font-size: 1.5rem;
+    margin-bottom: 16px;
+  }
+
+  .skill-block-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--walnut);
+    margin-bottom: 12px;
+  }
+
+  .skill-list {
+    list-style: none;
+  }
+
+  .skill-list li {
+    font-size: 0.78rem;
+    color: var(--text-body);
+    font-weight: 400;
+    padding: 3px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .skill-list li::before {
+    content: '';
+    display: block;
+    width: 12px;
+    height: 1px;
+    background: var(--mid-walnut);
+    flex-shrink: 0;
+  }
+
+  /* ── ABOUT ── */
+  .about-section {
+    background: var(--walnut);
+    color: var(--cream);
+  }
+
+  .about-section .section-title { color: var(--cream); }
+  .about-section .section-eyebrow { color: var(--maple); }
+
+  .about-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .about-text p {
+    font-size: 1.05rem;
+    font-weight: 300;
+    line-height: 1.85;
+    color: rgba(242, 237, 230, 0.85);
+    margin-bottom: 20px;
+  }
+
+  .about-text p strong {
+    color: var(--cream);
+    font-weight: 600;
+  }
+
+  .about-credentials {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border: 1px solid rgba(212, 197, 176, 0.3);
+  }
+
+  .credential {
+    padding: 24px 28px;
+    border-bottom: 1px solid rgba(212, 197, 176, 0.2);
+  }
+
+  .credential:last-child { border-bottom: none; }
+
+  .credential-type {
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--maple);
+    margin-bottom: 6px;
+  }
+
+  .credential-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--cream);
+    margin-bottom: 2px;
+  }
+
+  .credential-school {
+    font-size: 0.8rem;
+    font-weight: 300;
+    color: rgba(242, 237, 230, 0.6);
+  }
+
+  /* ── CONTACT ── */
+  .contact-section {
+    background: var(--cream);
+    text-align: center;
+    padding: 120px 80px;
+  }
+
+  .contact-section .section-title { margin-bottom: 20px; }
+
+  .contact-sub {
+    font-size: 1rem;
+    font-weight: 300;
+    color: var(--text-body);
+    max-width: 500px;
+    margin: 0 auto 48px;
+    line-height: 1.7;
+  }
+
+  .contact-email {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--walnut);
+    font-size: 1.15rem;
+    font-weight: 500;
+    text-decoration: none;
+    border-bottom: 2px solid var(--mid-walnut);
+    padding-bottom: 4px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+
+  .contact-email:hover {
+    color: var(--mid-walnut);
+    border-color: var(--maple);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--walnut);
+    padding: 28px 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--maple);
+    letter-spacing: 0.04em;
+  }
+
+  .footer-note {
+    font-size: 0.72rem;
+    color: rgba(212, 197, 176, 0.5);
+    letter-spacing: 0.06em;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 0 24px; }
+    .nav-links { display: none; }
+
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 80px 24px 56px; }
+    .hero-right { min-height: 340px; }
+    .hero-specs { padding: 40px 24px; }
+
+    section { padding: 64px 24px; }
+
+    .work-grid { grid-template-columns: 1fr; gap: 2px; }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+    .skill-block:nth-child(2n) { border-right: none; }
+    .skill-block:nth-child(4n) { border-right: 1px solid var(--maple); }
+    .skill-block:nth-child(2n):not(:last-child) { border-right: none; }
+
+    .about-inner { grid-template-columns: 1fr; gap: 40px; }
+
+    footer { flex-direction: column; gap: 8px; text-align: center; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .work-card, .hero-cta { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">Eli Skelly</a>
+  <ul class="nav-links">
+    <li><a href="#work">Work</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" style="padding:0;">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Portfolio — Associate Designer Application</p>
+    <h1 class="hero-name">Eli<br>Ske<em>lly</em></h1>
+    <p class="hero-headline">
+      Furniture & lighting designer with engineering depth — translating craft intuition into production-ready specifications across hardlines categories.
+    </p>
+    <a class="hero-cta" href="#work">View Selected Work ↓</a>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-specs">
+      <p class="spec-label">Designer Spec Sheet</p>
+
+      <div class="spec-row">
+        <span class="spec-key">Background</span>
+        <span class="spec-val">Hardlines Product Design</span>
+      </div>
+      <div class="spec-row">
+        <span class="spec-key">Education</span>
+        <span class="spec-val">MS Creative Technology &amp; Design, Cert. Mechanical Design</span>
+      </div>
+      <div class="spec-row">
+        <span class="spec-key">Software</span>
+        <span class="spec-val">SolidWorks · Rhino · Adobe Suite · InDesign</span>
+      </div>
+      <div class="spec-row">
+        <span class="spec-key">Materials</span>
+        <span class="spec-val">Hardwood · Plywood · Metal · Epoxy · Upholstery</span>
+      </div>
+      <div class="spec-row">
+        <span class="spec-key">Processes</span>
+        <span class="spec-val">Laser Cut · CNC · Hand Tools · DFA / DFM Analysis</span>
+      </div>
+      <div class="spec-row">
+        <span class="spec-key">Specialty</span>
+        <span class="spec-val">Furniture · Lighting · Structural Joinery · Tech Packs</span>
+      </div>
+      <div class="spec-row">
+        <span class="spec-key">Contact</span>
+        <span class="spec-val">ellisonskelly@gmail.com</span>
+      </div>
+    </div>
+    <div class="hero-bg-text">ES</div>
+  </div>
+</section>
+
+<div class="grain-strip"></div>
+
+<!-- WORK -->
+<section class="work-section" id="work">
+  <p class="section-eyebrow">Selected Projects</p>
+  <h2 class="section-title">Craft Meets <em style="font-style:italic; color:var(--mid-walnut);">Specification</em></h2>
+
+  <div class="work-grid">
+
+    <!-- Card 1: Groove Lamp -->
+    <div class="work-card">
+      <div class="card-visual" style="background:#E0D5C8;">
+        <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Top ring -->
+          <ellipse cx="60" cy="24" rx="28" ry="7" stroke="#8B6B4A" stroke-width="2" fill="none"/>
+          <!-- Bottom ring -->
+          <ellipse cx="60" cy="90" rx="22" ry="5.5" stroke="#8B6B4A" stroke-width="2" fill="none"/>
+          <!-- Slats twisted -->
+          <line x1="34" y1="26" x2="40" y2="88" stroke="#6B4F35" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="44" y1="23" x2="46" y2="90" stroke="#6B4F35" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="55" y1="22" x2="52" y2="91" stroke="#6B4F35" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="66" y1="22" x2="58" y2="91" stroke="#6B4F35" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="76" y1="23" x2="64" y2="90" stroke="#6B4F35" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="85" y1="26" x2="70" y2="88" stroke="#6B4F35" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- Cord -->
+          <line x1="60" y1="0" x2="60" y2="24" stroke="#B8A088" stroke-width="2.5"/>
+          <!-- Bulb glow -->
+          <circle cx="60" cy="56" r="9" fill="#F0D98A" opacity="0.6"/>
+          <circle cx="60" cy="56" r="5" fill="#F5E5A8" opacity="0.9"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <p class="card-category">Lighting · MCEN 5045 — CU Boulder</p>
+        <h3 class="card-title">The Groove Lamp</h3>
+        <p class="card-desc">A modular, flat-pack pendant lamp in ¼" Baltic birch plywood. Led structural analysis, DFA redesign, material selection via Ashby charts, and full SolidWorks documentation. Redesign achieved a 24% cost reduction by switching from CNC to laser cutting and standardizing material thickness.</p>
+        <div class="card-tags">
+          <span class="tag">SolidWorks</span>
+          <span class="tag">DFA / DFM</span>
+          <span class="tag">Tech Pack</span>
+          <span class="tag">Laser Cut</span>
+          <span class="tag">Plywood</span>
+          <span class="tag">Cost Analysis</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2: Locum Screen -->
+    <div class="work-card">
+      <div class="card-visual" style="background:#DDD3C5;">
+        <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Frame verticals -->
+          <rect x="18" y="10" width="7" height="100" rx="2" fill="#8B6B4A"/>
+          <rect x="95" y="10" width="7" height="100" rx="2" fill="#8B6B4A"/>
+          <!-- Frame horizontals -->
+          <rect x="18" y="10" width="84" height="7" rx="2" fill="#6B4F35"/>
+          <rect x="18" y="103" width="84" height="7" rx="2" fill="#6B4F35"/>
+          <!-- Sliding panels — wavy profile -->
+          <path d="M34 18 Q38 34 34 50 Q30 66 34 82 Q38 98 34 110" stroke="#C4A882" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <path d="M47 18 Q51 34 47 50 Q43 66 47 82 Q51 98 47 110" stroke="#C4A882" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <path d="M60 18 Q64 34 60 50 Q56 66 60 82 Q64 98 60 110" stroke="#C4A882" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <path d="M73 18 Q77 34 73 50 Q69 66 73 82 Q77 98 73 110" stroke="#C4A882" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <path d="M86 18 Q90 34 86 50 Q82 66 86 82 Q90 98 86 110" stroke="#C4A882" stroke-width="5" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <p class="card-category">Furniture · Architectural — Independent</p>
+        <h3 class="card-title">Locum Screen</h3>
+        <p class="card-desc">A modular architectural partition in solid walnut, maple, and olivewood. Features independently sliding wave-profile panels for dynamic light and privacy control. Designed for CNC fabrication with flat-pack potential. Available for custom commissions across residential, hospitality, and commercial environments.</p>
+        <div class="card-tags">
+          <span class="tag">Walnut</span>
+          <span class="tag">CNC</span>
+          <span class="tag">Modular</span>
+          <span class="tag">Hospitality</span>
+          <span class="tag">Custom</span>
+          <span class="tag">Flat-Pack</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3: Woodworking Portfolio -->
+    <div class="work-card">
+      <div class="card-visual" style="background:#E8DED0;">
+        <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Ukulele body shape -->
+          <path d="M60 20 C48 20 38 30 38 44 C38 52 42 58 46 63 C42 68 40 75 40 82 C40 96 50 106 60 106 C70 106 80 96 80 82 C80 75 78 68 74 63 C78 58 82 52 82 44 C82 30 72 20 60 20Z" fill="#B8895A" stroke="#6B4F35" stroke-width="1.5"/>
+          <!-- Sound hole -->
+          <circle cx="60" cy="72" r="8" fill="#2A1F14"/>
+          <!-- Neck -->
+          <rect x="56" y="4" width="8" height="22" rx="3" fill="#8B6B4A"/>
+          <!-- Strings -->
+          <line x1="56" y1="4" x2="56" y2="96" stroke="#D4C5B0" stroke-width="0.8" opacity="0.7"/>
+          <line x1="58.5" y1="4" x2="58.5" y2="96" stroke="#D4C5B0" stroke-width="0.8" opacity="0.7"/>
+          <line x1="61.5" y1="4" x2="61.5" y2="96" stroke="#D4C5B0" stroke-width="0.8" opacity="0.7"/>
+          <line x1="64" y1="4" x2="64" y2="96" stroke="#D4C5B0" stroke-width="0.8" opacity="0.7"/>
+          <!-- Live edge accent -->
+          <path d="M14 108 Q18 104 20 108 Q22 112 26 109 Q28 106 30 108 L30 116 L14 116Z" fill="#6B4F35" opacity="0.35"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <p class="card-category">Furniture &amp; Objects — Personal Practice</p>
+        <h3 class="card-title">Woodworking Portfolio</h3>
+        <p class="card-desc">Five hand-crafted hardlines pieces including a tenor ukulele (mahogany, walnut, bone), a live-edge walnut &amp; epoxy bedside table, a sliding table-top shelf in mahogany and cherry, a lathe-turned curly maple pen, and over-the-toilet shelving. Each piece involved full material selection, joinery design, and hand finishing.</p>
+        <div class="card-tags">
+          <span class="tag">Walnut</span>
+          <span class="tag">Mahogany</span>
+          <span class="tag">Epoxy</span>
+          <span class="tag">Turning</span>
+          <span class="tag">Joinery</span>
+          <span class="tag">Hand Finish</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 4: Computational Ergonomic Seating -->
+    <div class="work-card">
+      <div class="card-visual" style="background:#D8CFBF;">
+        <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Parametric / mesh chair form — organic back surface -->
+          <!-- Back surface — Grasshopper-style mesh panels -->
+          <path d="M42 18 C44 22 46 28 44 34 C42 40 40 46 42 52 C44 58 46 62 44 68" stroke="#8B6B4A" stroke-width="1.5" fill="none"/>
+          <path d="M52 16 C54 21 55 28 53 35 C51 42 50 48 52 54 C54 60 55 64 53 70" stroke="#8B6B4A" stroke-width="1.5" fill="none"/>
+          <path d="M62 15 C63 21 64 28 62 35 C60 42 60 48 62 55 C63 61 64 65 62 71" stroke="#8B6B4A" stroke-width="1.5" fill="none"/>
+          <path d="M72 16 C73 22 73 29 71 36 C69 43 69 49 71 55 C73 61 73 65 71 71" stroke="#8B6B4A" stroke-width="1.5" fill="none"/>
+          <path d="M82 18 C82 24 81 30 80 37 C78 44 78 50 80 56 C82 62 82 66 80 72" stroke="#8B6B4A" stroke-width="1.5" fill="none"/>
+          <!-- Cross hatching — Grasshopper grid -->
+          <path d="M40 24 Q61 22 82 24" stroke="#C4A882" stroke-width="0.8" fill="none" opacity="0.7"/>
+          <path d="M40 32 Q61 30 82 32" stroke="#C4A882" stroke-width="0.8" fill="none" opacity="0.7"/>
+          <path d="M40 40 Q61 38 82 40" stroke="#C4A882" stroke-width="0.8" fill="none" opacity="0.7"/>
+          <path d="M40 48 Q61 46 82 48" stroke="#C4A882" stroke-width="0.8" fill="none" opacity="0.7"/>
+          <path d="M40 56 Q61 54 82 56" stroke="#C4A882" stroke-width="0.8" fill="none" opacity="0.7"/>
+          <path d="M40 64 Q61 62 82 64" stroke="#C4A882" stroke-width="0.8" fill="none" opacity="0.7"/>
+          <!-- Seat -->
+          <rect x="28" y="70" width="64" height="9" rx="2" fill="#6B4F35"/>
+          <!-- Legs — tapered -->
+          <line x1="34" y1="79" x2="30" y2="108" stroke="#6B4F35" stroke-width="4" stroke-linecap="round"/>
+          <line x1="86" y1="79" x2="90" y2="108" stroke="#6B4F35" stroke-width="4" stroke-linecap="round"/>
+          <!-- Node dots — parametric points -->
+          <circle cx="42" cy="32" r="1.5" fill="#8B6B4A"/>
+          <circle cx="62" cy="24" r="1.5" fill="#8B6B4A"/>
+          <circle cx="80" cy="40" r="1.5" fill="#8B6B4A"/>
+          <circle cx="52" cy="56" r="1.5" fill="#8B6B4A"/>
+          <circle cx="72" cy="48" r="1.5" fill="#8B6B4A"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <p class="card-category">Furniture Design — Graduate Studio, Computational Fabrication</p>
+        <h3 class="card-title">Computational Ergonomic Seating</h3>
+        <p class="card-desc">Graduate exploration of ergonomic seating driven by computational fabrication tools — using Grasshopper to generate and evaluate parametric surface geometries informed by anthropometric data. Form outcomes were validated against structural and manufacturing constraints, then translated into production-intent specifications in Rhino and SolidWorks.</p>
+        <div class="card-tags">
+          <span class="tag">Grasshopper</span>
+          <span class="tag">Rhino</span>
+          <span class="tag">Ergonomics</span>
+          <span class="tag">Parametric</span>
+          <span class="tag">SolidWorks</span>
+          <span class="tag">Fabrication</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 5: Slip-cast ceramics + turned wood -->
+    <div class="work-card">
+      <div class="card-visual" style="background:#E4D9CC;">
+        <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Slip-cast vase — clean symmetric form -->
+          <path d="M46 98 C36 98 32 88 32 80 L36 46 C36 40 40 36 44 34 L46 22 L74 22 L76 34 C80 36 84 40 84 46 L88 80 C88 88 84 98 74 98 Z" fill="#D9C9B4" stroke="#8B6B4A" stroke-width="1.2"/>
+          <!-- Slip-cast seam line -->
+          <line x1="60" y1="22" x2="60" y2="98" stroke="#C4A882" stroke-width="0.7" stroke-dasharray="3,3" opacity="0.5"/>
+          <!-- Rim opening -->
+          <ellipse cx="60" cy="22" rx="14" ry="4" fill="#B8A080" stroke="#8B6B4A" stroke-width="1"/>
+          <!-- Glaze drip / matte band -->
+          <path d="M36 68 Q60 64 84 68 L84 80 Q60 76 36 80 Z" fill="#8B6B4A" opacity="0.25"/>
+          <!-- Base -->
+          <ellipse cx="60" cy="98" rx="28" ry="5" fill="#C4A882" stroke="#8B6B4A" stroke-width="1"/>
+          <!-- Turned wood accent knob -->
+          <ellipse cx="88" cy="52" rx="10" ry="5" fill="#B8895A" stroke="#6B4F35" stroke-width="1"/>
+          <rect x="82" y="52" width="16" height="18" rx="0" fill="#B8895A"/>
+          <ellipse cx="88" cy="70" rx="10" ry="5" fill="#A07848" stroke="#6B4F35" stroke-width="1"/>
+          <!-- Lathe profile line on turned piece -->
+          <path d="M82 58 Q88 56 94 58" stroke="#6B4F35" stroke-width="0.7" fill="none" opacity="0.5"/>
+          <path d="M82 63 Q88 61 94 63" stroke="#6B4F35" stroke-width="0.7" fill="none" opacity="0.5"/>
+          <!-- Small ceramic bowl -->
+          <path d="M14 84 Q14 72 24 70 Q34 68 34 80 L34 84 Z" fill="#D9C9B4" stroke="#8B6B4A" stroke-width="1"/>
+          <ellipse cx="24" cy="84" rx="10" ry="3" fill="#C4A882" stroke="#8B6B4A" stroke-width="0.8"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <p class="card-category">Décor &amp; Objects — Graduate Studio</p>
+        <h3 class="card-title">Slip-Cast &amp; Turned Objects</h3>
+        <p class="card-desc">A cohesive family of decorative objects pairing slip-cast ceramics with lathe-turned wood accents. Mold design and casting sequence were developed with production repeatability in mind — controlling wall thickness, draft angles, and parting lines. Wood components were turned to complement ceramic proportions, with finish consistency documented across the line for small-batch specification.</p>
+        <div class="card-tags">
+          <span class="tag">Slip Casting</span>
+          <span class="tag">Mold Design</span>
+          <span class="tag">Lathe Turning</span>
+          <span class="tag">Décor</span>
+          <span class="tag">Surface Finish</span>
+          <span class="tag">Product Line</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 6: Technical Documentation -->
+    <div class="work-card">
+      <div class="card-visual" style="background:#D4CABC;">
+        <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Tech pack / drawing sheet -->
+          <rect x="16" y="10" width="88" height="100" rx="2" fill="white" stroke="#C4B49E" stroke-width="1"/>
+          <!-- Title block -->
+          <rect x="16" y="88" width="88" height="22" fill="#E8DDD0" stroke="#C4B49E" stroke-width="0.5"/>
+          <!-- Vertical divider in title block -->
+          <line x1="64" y1="88" x2="64" y2="110" stroke="#C4B49E" stroke-width="0.5"/>
+          <!-- Title block text lines -->
+          <rect x="20" y="92" width="36" height="2" rx="1" fill="#8B6B4A" opacity="0.5"/>
+          <rect x="20" y="97" width="26" height="1.5" rx="0.5" fill="#B8A080" opacity="0.4"/>
+          <rect x="20" y="101" width="30" height="1.5" rx="0.5" fill="#B8A080" opacity="0.4"/>
+          <!-- Main view — table profile -->
+          <rect x="30" y="28" width="60" height="5" rx="1" fill="#8B6B4A" opacity="0.7"/>
+          <line x1="36" y1="33" x2="34" y2="56" stroke="#8B6B4A" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="84" y1="33" x2="86" y2="56" stroke="#8B6B4A" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- Detail circle -->
+          <circle cx="36" cy="33" r="6" stroke="#B8A080" stroke-width="0.8" stroke-dasharray="2,1.5" fill="none"/>
+          <!-- Dimension lines -->
+          <line x1="30" y1="60" x2="90" y2="60" stroke="#B8A080" stroke-width="0.7"/>
+          <line x1="30" y1="57" x2="30" y2="63" stroke="#B8A080" stroke-width="0.7"/>
+          <line x1="90" y1="57" x2="90" y2="63" stroke="#B8A080" stroke-width="0.7"/>
+          <!-- Dimension text bar -->
+          <rect x="52" y="57.5" width="16" height="5" rx="0" fill="white"/>
+          <rect x="53" y="59" width="14" height="2" rx="0.5" fill="#B8A080" opacity="0.6"/>
+          <!-- Side view -->
+          <rect x="34" y="67" width="16" height="3" rx="0.5" fill="#8B6B4A" opacity="0.5"/>
+          <line x1="36" y1="70" x2="35" y2="82" stroke="#8B6B4A" stroke-width="2" stroke-linecap="round"/>
+          <line x1="48" y1="70" x2="49" y2="82" stroke="#8B6B4A" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <p class="card-category">Technical Documentation — Production Ready</p>
+        <h3 class="card-title">Tech Pack &amp; Drawing Practice</h3>
+        <p class="card-desc">Comprehensive technical drawing and specification work across hardlines products — including fully dimensioned orthographic drawings, GD&T application, Bill of Materials, assembly sequences, and tolerance callouts. Developed in SolidWorks with real vendor-communication context and manufacturing feasibility review.</p>
+        <div class="card-tags">
+          <span class="tag">SolidWorks</span>
+          <span class="tag">GD&amp;T</span>
+          <span class="tag">BOM</span>
+          <span class="tag">Tolerances</span>
+          <span class="tag">Assembly Drawing</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="grain-strip"></div>
+
+<!-- SKILLS -->
+<section class="skills-section" id="skills">
+  <p class="section-eyebrow">Capabilities</p>
+  <h2 class="section-title">Built for <em style="font-style:italic; color:var(--mid-walnut);">Production</em></h2>
+
+  <div class="skills-grid">
+    <div class="skill-block">
+      <div class="skill-icon">✏️</div>
+      <p class="skill-block-title">3D Modeling &amp; Drawing</p>
+      <ul class="skill-list">
+        <li>SolidWorks (parts &amp; assemblies)</li>
+        <li>Rhino 3D</li>
+        <li>Dimensioned orthographics</li>
+        <li>GD&T application</li>
+        <li>Assembly drawings &amp; BOM</li>
+      </ul>
+    </div>
+
+    <div class="skill-block">
+      <div class="skill-icon">📐</div>
+      <p class="skill-block-title">Technical Documentation</p>
+      <ul class="skill-list">
+        <li>Vendor-ready tech packs</li>
+        <li>Material &amp; finish callouts</li>
+        <li>Construction specifications</li>
+        <li>Tolerance &amp; fit analysis</li>
+        <li>Revision control &amp; approvals</li>
+      </ul>
+    </div>
+
+    <div class="skill-block">
+      <div class="skill-icon">🪵</div>
+      <p class="skill-block-title">Materials &amp; Process</p>
+      <ul class="skill-list">
+        <li>Hardwood &amp; plywood selection</li>
+        <li>Metal, epoxy, upholstery</li>
+        <li>CNC routing &amp; laser cutting</li>
+        <li>Joinery &amp; structural design</li>
+        <li>Surface finishing &amp; coatings</li>
+      </ul>
+    </div>
+
+    <div class="skill-block">
+      <div class="skill-icon">🎨</div>
+      <p class="skill-block-title">Design &amp; Communication</p>
+      <ul class="skill-list">
+        <li>Adobe Illustrator</li>
+        <li>Photoshop &amp; InDesign</li>
+        <li>Concept sketching</li>
+        <li>Rendering &amp; visualization</li>
+        <li>Cross-functional collaboration</li>
+      </ul>
+    </div>
+
+    <div class="skill-block">
+      <div class="skill-icon">📊</div>
+      <p class="skill-block-title">Engineering Analysis</p>
+      <ul class="skill-list">
+        <li>DFA / DFM analysis</li>
+        <li>Ashby material selection</li>
+        <li>Cost modeling</li>
+        <li>Structural integrity review</li>
+        <li>Lifecycle &amp; sustainability</li>
+      </ul>
+    </div>
+
+    <div class="skill-block">
+      <div class="skill-icon">🏗️</div>
+      <p class="skill-block-title">Product Categories</p>
+      <ul class="skill-list">
+        <li>Furniture (seating, tables, storage)</li>
+        <li>Lighting (pendant, sconce, floor)</li>
+        <li>Architectural elements</li>
+        <li>Decorative objects &amp; décor</li>
+        <li>Modular &amp; flat-pack systems</li>
+      </ul>
+    </div>
+
+    <div class="skill-block">
+      <div class="skill-icon">🤝</div>
+      <p class="skill-block-title">Workflow &amp; Collaboration</p>
+      <ul class="skill-list">
+        <li>Multi-project management</li>
+        <li>Vendor &amp; sourcing communication</li>
+        <li>Merchandising &amp; PD alignment</li>
+        <li>Structured revision workflows</li>
+        <li>Detail-first documentation</li>
+      </ul>
+    </div>
+
+    <div class="skill-block">
+      <div class="skill-icon">🔨</div>
+      <p class="skill-block-title">Hands-On Making</p>
+      <ul class="skill-list">
+        <li>Hand tool woodworking</li>
+        <li>Lathe turning</li>
+        <li>Live-edge &amp; resin work</li>
+        <li>Instrument building</li>
+        <li>Prototyping &amp; iteration</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="grain-strip"></div>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <p class="section-eyebrow">The Designer</p>
+  <h2 class="section-title">Where Craft Meets <em style="font-style:italic; color:var(--maple);">Engineering</em></h2>
+
+  <div class="about-inner">
+    <div class="about-text">
+      <p>
+        <strong>I grew up making things with my grandfather</strong> — furniture, repairs, objects built to last. That early education in material honesty and structural thinking never left me. It became the lens through which I approach every design problem: what is this made of, how does it go together, and will it hold up?
+      </p>
+      <p>
+        My path from the workshop to graduate school gave me a rare combination: deep hands-on knowledge of how hardlines products are actually built, layered with rigorous engineering training in manufacturing processes, material science, and design for assembly. I know what a tech pack needs to say because I've been on both sides of one.
+      </p>
+      <p>
+        Across furniture, lighting, and architectural products, I've designed pieces that move from concept sketch to production-ready documentation — always with an eye on structural integrity, material efficiency, and the user experience of assembly. <strong>Precision and craft are not opposites</strong>. They're the same instinct, applied at different scales.
+      </p>
+      <p>
+        Lulu and Georgia's commitment to design-forward, detail-obsessed hardlines is exactly where I want to bring that instinct next.
+      </p>
+    </div>
+
+    <div class="about-credentials">
+      <div class="credential">
+        <p class="credential-type">Graduate Degree</p>
+        <p class="credential-name">MS in Creative Technology &amp; Design</p>
+        <p class="credential-school">University of Colorado Boulder</p>
+      </div>
+      <div class="credential">
+        <p class="credential-type">Graduate Certificate</p>
+        <p class="credential-name">Certificate in Mechanical Design &amp; Product Development</p>
+        <p class="credential-school">University of Colorado Boulder</p>
+      </div>
+      <div class="credential">
+        <p class="credential-type">Key Coursework</p>
+        <p class="credential-name">Design for Manufacturability (MCEN 5045)</p>
+        <p class="credential-school">DFA, DFM, cost modeling, material selection, SolidWorks documentation</p>
+      </div>
+      <div class="credential">
+        <p class="credential-type">Craft Foundation</p>
+        <p class="credential-name">Lifelong Furniture &amp; Object Making</p>
+        <p class="credential-school">Hardwood joinery · Turning · Resin work · Instrument building</p>
+      </div>
+      <div class="credential">
+        <p class="credential-type">Hardlines Categories</p>
+        <p class="credential-name">Furniture · Lighting · Architectural · Décor</p>
+        <p class="credential-school">Residential, hospitality, and commercial environments</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="grain-strip"></div>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <p class="section-eyebrow">Get In Touch</p>
+  <h2 class="section-title">Let's make something <em style="font-style:italic; color:var(--mid-walnut);">thoughtful</em></h2>
+  <p class="contact-sub">Applying for the Associate Designer role at Lulu and Georgia. I'd love to talk about furniture, specs, and what thoughtful design looks like in the details.</p>
+  <a class="contact-email" href="mailto:ellisonskelly@gmail.com">ellisonskelly@gmail.com →</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo">Eli Skelly — Product Designer</span>
+  <span class="footer-note">Portfolio · Lulu &amp; Georgia Application 2025</span>
+</footer>
+
+</body>
+</html>
